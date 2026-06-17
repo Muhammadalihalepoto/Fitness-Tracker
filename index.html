@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Fitness Tracker Dashboard</title>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="Css/style.css">
+
+<link rel="stylesheet" href="css/darkmode.css">
+
+<link rel="stylesheet" href="css/responsive.css">
+
+<link rel="stylesheet" href="css/premium.css">
+
+
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header class="header">
+
+    <div class="logo">
+        <i class="fa-solid fa-dumbbell"></i>
+        <h2>Fitness Tracker</h2>
+    </div>
+
+    <div class="header-right">
+
+        <button id="darkModeBtn">
+            <i class="fa-solid fa-moon"></i>
+        </button>
+
+    </div>
+
+</header>
+
+
+<!-- DASHBOARD -->
+
+<div class="container">
+
+
+    <!-- STATS CARDS -->
+
+    <section class="stats-grid">
+
+        <div class="card">
+
+            <i class="fa-solid fa-fire"></i>
+
+            <h3>Workout Streak</h3>
+
+            <p id="streakCount">
+                0 Days</p>
+
+        </div>
+
+
+        <div class="card">
+
+            <i class="fa-solid fa-dumbbell"></i>
+
+            <h3>Total Workouts</h3>
+
+            <p id="totalWorkouts">0</p>
+
+        </div>
+
+
+        <div class="card">
+
+            <i class="fa-solid fa-bolt"></i>
+
+            <h3>Calories Burned</h3>
+
+            <p id="totalCalories">0</p>
+
+        </div>
+
+
+        <div class="card">
+
+            <i class="fa-solid fa-person-running"></i>
+
+            <h3>Steps Today</h3>
+
+            <p id="todaySteps">0</p>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- BMI SECTION -->
+
+    <section class="bmi-section">
+
+    <h2>BMI Calculator</h2>
+
+    <input
+        type="number"
+        id="height"
+        placeholder="Height (cm)"
+    >
+
+    <input
+        type="number"
+        id="weight"
+        placeholder="Weight (kg)"
+    >
+
+    <button id="calculateBMI">
+        Calculate BMI
+    </button>
+
+    <div class="bmi-result">
+
+        <h2 id="bmiValue">
+            BMI: 0
+        </h2>
+
+        <h3 id="bmiStatus">
+            Status
+        </h3>
+
+    </div>
+
+</section>
+
+
+    <!-- WORKOUT LOGGER -->
+
+    <section class="workout-section">
+
+        <h2>Add Workout</h2>
+
+        <form id="workoutForm">
+
+            <input
+                type="text"
+                id="exerciseName"
+                placeholder="Exercise Name"
+                required
+            >
+
+            <input
+                type="number"
+                id="duration"
+                placeholder="Duration (Minutes)"
+                required
+            >
+
+            <input
+                type="number"
+                id="calories"
+                placeholder="Calories Burned"
+                required
+            >
+
+            <button type="submit">
+
+                Add Workout
+
+            </button>
+
+        </form>
+
+    </section>
+    <!-- WATER TRACKER -->
+
+    <section class="water-section">
+
+        <h2>Daily Water Goal</h2>
+
+        <div class="water-container">
+
+            <div class="water-circle">
+
+                <span id="waterPercent">
+                    0%
+                </span>
+
+            </div>
+
+            <h3>
+
+                <span id="glassCount">
+                    0
+                </span>
+
+                / 8 Glasses
+
+            </h3>
+
+            <div class="water-buttons">
+
+                <button id="addGlass">
+                    +
+                </button>
+
+                <button id="removeGlass">
+                    -
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- DAILY STEPS -->
+
+    <section class="steps-section">
+
+        <h2>Daily Steps Goal</h2>
+
+        <input
+            type="number"
+            id="stepInput"
+            placeholder="Enter Steps"
+        >
+
+        <button id="updateSteps">
+            Update Steps
+        </button>
+
+        <h3>
+
+            Current Steps:
+            <span id="stepsDisplay">0</span>
+
+        </h3>
+
+    </section>
+
+
+
+    <!-- BADGES -->
+
+    <div class="badges">
+
+    <div class="badge" id="badge1">
+        🏅 First Workout
+    </div>
+
+    <div class="badge" id="badge2">
+        🥉 7 Day Streak
+    </div>
+
+    <div class="badge" id="badge3">
+        🥈 Burn 5000 Calories
+    </div>
+
+    <div class="badge" id="badge4">
+        🥇 Burn 10000 Calories
+    </div>
+
+    <div class="badge" id="badge5">
+        💧 Water Master
+    </div>
+
+    <div class="badge" id="badge6">
+        👣 Step Champion
+    </div>
+
+</div>
+
+    </section>
+
+
+
+    <!-- WORKOUT HISTORY -->
+
+    <section class="history-section">
+
+        <h2>Workout History</h2>
+
+        <ul id="workoutList">
+
+        </ul>
+
+    </section>
+
+
+
+    <!-- CHART SECTION -->
+
+    <section class="chart-section">
+
+        <h2>Weekly Progress</h2>
+
+        <canvas id="fitnessChart">
+
+        </canvas>
+
+    </section>
+
+
+
+</div>
+
+
+
+<!-- CHART JS -->
+
+<script
+src="https://cdn.jsdelivr.net/npm/chart.js">
+</script>
+
+<!-- JS -->
+<script src="js/storage.js"></script>
+<script src="js/workout.js"></script>
+<script src="js/streak.js"></script>
+<script src="js/bmi.js"></script>
+<script src="js/water.js"></script>
+<script src="js/steps.js"></script>
+<script src="js/badges.js"></script>
+<script src="js/darkmode.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

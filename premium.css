@@ -1,0 +1,427 @@
+/* ==========================
+   PREMIUM INPUTS
+========================== */
+
+input{
+
+width:100%;
+
+padding:14px;
+
+margin:10px 0;
+
+background:#ffffff !important;
+
+color:#111827 !important;
+
+-webkit-text-fill-color:#111827 !important;
+
+border:2px solid #dbeafe;
+
+border-radius:14px;
+
+font-size:16px;
+
+font-weight:600;
+
+outline:none;
+
+transition:.3s;
+
+}
+
+input::placeholder{
+
+color:#64748b !important;
+
+opacity:1;
+
+}
+
+input:focus{
+
+border-color:#38bdf8;
+
+box-shadow:
+0 0 0 4px rgba(
+56,
+189,
+248,
+0.20
+);
+
+}
+
+/* ==========================
+   STATS CARDS
+========================== */
+
+.card{
+
+min-height:180px;
+
+display:flex;
+
+flex-direction:column;
+
+justify-content:center;
+
+align-items:center;
+
+text-align:center;
+
+border-radius:20px;
+
+transition:.3s;
+
+}
+
+.card p{
+
+font-size:30px;
+
+font-weight:700;
+
+margin-top:10px;
+
+}
+
+/* STREAK */
+
+.card:nth-child(1) i{
+
+color:#ff6b35;
+
+text-shadow:
+0 0 15px #ff6b35;
+
+}
+
+/* WORKOUT */
+
+.card:nth-child(2) i{
+
+color:#38bdf8;
+
+text-shadow:
+0 0 15px #38bdf8;
+
+}
+
+/* CALORIES */
+
+.card:nth-child(3) i{
+
+color:#ffd60a;
+
+text-shadow:
+0 0 15px #ffd60a;
+
+}
+
+/* STEPS */
+
+.card:nth-child(4) i{
+
+color:#06d6a0;
+
+text-shadow:
+0 0 15px #06d6a0;
+
+}
+
+/* ==========================
+   BMI SECTION
+========================== */
+
+.bmi-result{
+
+text-align:center;
+
+margin-top:20px;
+
+}
+
+#bmiValue{
+
+font-size:42px;
+
+font-weight:700;
+
+color:#38bdf8;
+
+}
+
+#bmiStatus{
+
+font-size:22px;
+
+margin-top:10px;
+
+color:#06d6a0;
+
+}
+
+/* ==========================
+   WORKOUT HISTORY
+========================== */
+
+#workoutList{
+
+list-style:none;
+
+padding:0;
+
+}
+
+#workoutList li{
+
+background:
+rgba(
+255,
+255,
+255,
+0.06
+);
+
+border-left:
+4px solid #38bdf8;
+
+padding:15px;
+
+margin-bottom:12px;
+
+border-radius:12px;
+
+}
+
+/* ==========================
+   DELETE BUTTON
+========================== */
+
+#workoutList button{
+
+background:
+linear-gradient(
+135deg,
+#ef4444,
+#dc2626
+);
+
+padding:8px 14px;
+
+font-size:14px;
+
+border:none;
+
+border-radius:10px;
+
+color:white;
+
+cursor:pointer;
+
+}
+
+#workoutList button:hover{
+
+opacity:.9;
+
+}
+
+/* ==========================
+   WATER TRACKER
+========================== */
+
+.water-circle{
+
+width:180px;
+
+height:180px;
+
+border-radius:50%;
+
+display:flex;
+
+align-items:center;
+
+justify-content:center;
+
+margin:auto;
+
+font-size:28px;
+
+font-weight:700;
+
+color:white;
+
+background:
+conic-gradient(
+#38bdf8,
+#06b6d4,
+#0ea5e9,
+#38bdf8
+);
+
+box-shadow:
+0 0 30px rgba(
+56,
+189,
+248,
+0.25
+);
+
+}
+
+.water-buttons{
+
+display:flex;
+
+justify-content:center;
+
+gap:15px;
+
+margin-top:20px;
+
+}
+
+.water-buttons button{
+
+width:60px;
+
+height:60px;
+
+border-radius:50%;
+
+padding:0;
+
+font-size:24px;
+
+}
+
+/* ==========================
+   CHART
+========================== */
+
+.chart-section{
+
+height:450px;
+
+}
+
+.chart-section canvas{
+
+width:100% !important;
+
+height:350px !important;
+
+}
+
+/* ==========================
+   ACHIEVEMENTS
+========================== */
+
+.badges{
+
+display:grid;
+
+grid-template-columns:
+repeat(auto-fit,minmax(180px,1fr));
+
+gap:15px;
+
+}
+
+.badge{
+
+background:
+linear-gradient(
+135deg,
+#38bdf8,
+#06b6d4
+);
+
+padding:18px;
+
+border-radius:15px;
+
+text-align:center;
+
+font-weight:700;
+
+color:white;
+
+transition:.3s;
+
+}
+
+.badge:hover{
+
+transform:translateY(-5px);
+
+}
+
+/* ==========================
+   PREMIUM ANIMATION
+========================== */
+
+.card,
+.badge,
+section{
+
+animation:
+fadeUp .5s ease;
+
+}
+
+@keyframes fadeUp{
+
+from{
+
+opacity:0;
+
+transform:
+translateY(20px);
+
+}
+
+to{
+
+opacity:1;
+
+transform:
+translateY(0);
+
+}
+
+}
+/* ==========================
+   ACHIEVEMENT BADGES
+========================== */
+
+.badge{
+
+opacity:.4;
+
+transition:.3s;
+
+border:2px solid transparent;
+
+}
+
+.badge.unlocked{
+
+opacity:1;
+
+transform:scale(1.05);
+
+border-color:#FFD700;
+
+box-shadow:
+0 0 20px rgba(
+255,
+215,
+0,
+0.4
+);
+
+}
